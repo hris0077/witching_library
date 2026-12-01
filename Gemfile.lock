@@ -147,7 +147,7 @@ GEM
       activesupport (>= 6.1)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
-    image_processing (2.0.2)
+    image_processing (2.2.2)
     io-console (0.9.5)
     irb (1.19.0)
       pp (>= 0.6.0)
@@ -450,7 +450,7 @@ DEPENDENCIES
   factory_bot_rails
   faker
   faraday
-  image_processing (~> 2.0)
+  image_processing (~> 2.2)
   jbuilder
   jsbundling-rails
   kamal
