@@ -9,11 +9,12 @@ class RegistrationsController < ApplicationController
 
   def create
     @user = User.new(user_params)
-    if @user.save!
-      Rails.event.notify("user.create", { user_id: @user.id })
+    if @user.save
+      Rails.event.notify("user.created", { user_id: @user.id })
       start_new_session_for @user
       redirect_to after_authentication_url, notice: "Successfully signed up!"
     else
+      flash[:alert] = "Please check the errors on the screen!"
       render :new, status: :unprocessable_entity
     end
   end
