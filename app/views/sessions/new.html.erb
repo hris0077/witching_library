@@ -9,7 +9,7 @@
             <p class="text-white small">Prove your identity to the ancient tomes.</p>
           </div>
 
-          <%= form_with url: session_path, local: true do |f| %>
+          <%= form_with url: session_path, local: true, data: { turbo: false } do |f| %>
             <div class="mb-3">
               <%= f.label :email_address, "Your True Name", class: "form-label text-white" %>
               <%= f.email_field :email_address, class: "form-control form-control-lg rounded-5 bg-dark", placeholder: "scholar@archive.com", autofocus: true %>

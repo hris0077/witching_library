@@ -1,5 +1,5 @@
 <% flash.each do |flash_type, message| %>
-  <div class="flash__message">
+  <div class="flash__message" data-turbo-temporary="true" data-controller="flashes">
     <%= message %>
   </div>
 <% end %>
