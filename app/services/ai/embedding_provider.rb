@@ -17,8 +17,8 @@ module Ai
 
       parse_response(response)
 
-    rescue Faraday::ConnectionFailed, Faraday::TimeoutError, Faraday::ClientError => e
-      raise Ai::ProviderError, "Unexpected response: #{response.status}"
+    rescue Faraday::ConnectionFailed, Faraday::TimeoutError => e
+      raise Error::TransientError, "Network Error: #{e.message}"
     end
 
     def parse_response(response)
@@ -26,11 +26,13 @@ module Ai
       when 200
         response.body
       when 401
-        raise Ai::AuthenticationError, "Invalid Hugging Face API key"
+        raise Error::ProviderError, "Invalid Hugging Face API key"
+      when 500, 503
+        raise Error::TransientError, "Hugging Face server error"
       when 429
-        raise Ai::RateLimitError, "Hugging Face rate limit exceeded"
+        raise Error::TransientError, "Hugging Face rate limit exceeded"
       else
-        raise Ai::ProviderError, "Unexpected response: #{response.status}"
+        raise Error::ProviderError, "Unexpected response: #{response.status}"
       end
     end
 

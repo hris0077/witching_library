@@ -5,7 +5,7 @@ RSpec.describe Ai::RetryPolicy do
     attempts = 0
     result = described_class.execute(delay_method: ->(seconds) { }) do
       attempts += 1
-      raise Faraday::ServerError.new("500", { status: 500 }) if attempts < 3
+      raise Ai::Error::TransientError if attempts < 3
       "success"
     end
 
@@ -19,9 +19,9 @@ RSpec.describe Ai::RetryPolicy do
     expect {
       described_class.execute(delay_method: ->(seconds) { }) do
         attempts += 1
-        raise Faraday::ServerError.new("500", { status: 500 })
+        raise Ai::Error::TransientError
       end
-     }.to raise_error(Faraday::ServerError)
+     }.to raise_error(Ai::Error::TransientError)
     expect(attempts).to eq(3)
   end
 end

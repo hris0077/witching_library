@@ -95,14 +95,17 @@ RSpec.configure do |config|
 
   config.before(:each) do
     stubs = Faraday::Adapter::Test::Stubs.new do |stub|
-      # We'll define what the stubs do in the next step
       Ai::LlmClient::FakeFaraday.mock_lookup(stub)
     end
 
-    # 2. Reach into the Singleton and grab the Faraday connection (Block #5)
-    faraday_conn = Ai::LlmClient.connection
+    test_connection = Faraday.new(Ai::Config.llm_base_url) do |conn|
+      conn.request :json
+      conn.response :json, content_type: "application/json"
+      conn.response :raise_error
+      conn.adapter :test, stubs
+    end
 
-    # 3. Swap the adapter from :net_http to :test (Block #1)
-    faraday_conn.adapter(:test, stubs)
+    allow(Ai::LlmClient).to receive(:connection).and_return(test_connection)
+    allow(Ai::RetryPolicy).to receive(:default_delay)
   end
 end

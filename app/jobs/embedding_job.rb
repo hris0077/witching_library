@@ -1,7 +1,7 @@
 # app/jobs/embedding_job.rb
 class EmbeddingJob < ApplicationJob
   queue_as :default
-  retry_on Faraday::ConnectionFailed, wait: 30.seconds, attempts: 3
+  retry_on Ai::Error::TransientError, wait: 30.seconds, attempts: 3
 
   def perform(sentences:, book_id:)
     client = Ai::EmbeddingProvider.new
