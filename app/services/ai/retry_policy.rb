@@ -5,7 +5,7 @@ module Ai
         attempts = 0
         begin
           yield
-        rescue Faraday::ServerError, Faraday::TimeoutError, Faraday::TooManyRequestsError => e
+        rescue Error::TransientError
           attempts += 1
           if attempts < Ai::Config.retry_max_attempts
             delay = Ai::Config.retry_base_delay * (2 ** (attempts - 1))
@@ -16,7 +16,6 @@ module Ai
           end
         end
       end
-
 
       def default_delay(seconds)
         sleep(seconds)

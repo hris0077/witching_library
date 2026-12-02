@@ -17,32 +17,32 @@ RSpec.describe Ai::LlmClient, type: :service do
     end
 
     context 'when the API returns a rate limit error (429)' do
-      it 'raises Ai::RateLimitError' do
+      it 'raises Ai::Error::TransientError' do
         expect { described_class.call(
           query: normal_query,
           source_sentence: "trigger_rate_limit",
           sentences: normal_sentences
-        ) }.to raise_error(::Ai::RateLimitError)
+        ) }.to raise_error(::Ai::Error::TransientError, /rate limit/)
       end
     end
 
     context 'when the API returns timeout error' do
-      it 'raises Ai::ProviderError' do
+      it 'raises Ai::Error::ProviderError' do
         expect { described_class.call(
           query: normal_query,
           source_sentence: "trigger_timeout",
           sentences: normal_sentences
-        ) }.to raise_error(::Ai::ProviderError)
+        ) }.to raise_error(::Ai::Error::ProviderError)
       end
     end
 
     context 'when the API returns server error (500)' do
-      it 'raises Ai::ProviderError' do
+      it 'raises Ai::Error::TransientError' do
         expect { described_class.call(
           query: normal_query,
           source_sentence: "trigger_server_error",
           sentences: normal_sentences
-        ) }.to raise_error(::Ai::ProviderError)
+        ) }.to raise_error(::Ai::Error::TransientError)
       end
     end
 
