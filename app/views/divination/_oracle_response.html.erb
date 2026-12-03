@@ -19,13 +19,12 @@
       
       <!-- Source Attribution -->
       <% if @books.any? %>
-        <div class="oracle-sources mt-5">
+        <div class="oracle-sources">
           <i class="bi bi-journal-bookmark-fill me-1"></i>
           Consulted <%= pluralize(@books.length, 'tome') %>: 
           <%= @books.map { |b| content_tag(:span, b.title, class: "text-light") }.to_sentence.html_safe %>
         </div>
       <% end %>
-      
     </div>
   </div>
 
