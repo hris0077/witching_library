@@ -43,7 +43,6 @@ module Rag
 
         tool_calls.each { |tc| execute_and_append(tc) }
       end
-
       {
         "answer" => "Reached max search attempts without a confident answer.",
         "sources_used" => []
@@ -63,11 +62,14 @@ module Rag
         text: Rag::Tools::BookSearchAnswer
       )
       response
+    rescue OpenAI::Errors::APIConnectionError, OpenAI::Errors::RateLimitError, OpenAI::Errors::InternalServerError => e
+      raise Ai::Error::TransientError, e.message
+    rescue OpenAI::Errors::APIError => e
+      raise Ai::Error::ProviderError, e.message
     end
 
     def extract_tool_calls(response)
       Rails.logger.info("=======AI tool calling=====")
-      puts response
       Rails.logger.info("----------")
       response.output.select { |item| item.type == :function_call }
     end
