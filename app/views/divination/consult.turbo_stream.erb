@@ -1,12 +1,14 @@
+<%= turbo_stream.replace "flash" do %>
+  <div id="flash" class="flash">
+    <% if flash[:alert].present? %>
+      <%= render "shared/flash" %>
+    <% end %>
+  </div>
+<% end %>
+
 <%# 1. Update the Oracle Response Area %>
 <%= turbo_stream.replace "oracle-response-area" do %>
   <div id="oracle-response-area">
-    <% if flash[:alert].present? %>
-      <div class="alert alert-danger">
-        <%= flash[:alert] %>
-      </div>
-    <% end %>
-
     <% if @response.present? %>
       <%= render "oracle_response" %>
     <% end %>

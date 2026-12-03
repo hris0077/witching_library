@@ -1,5 +1,8 @@
 class DivinationController < ApplicationController
   allow_unauthenticated_access only: %i[ home consult ]
+
+  USE_RAG_BOOK_AGENT = true
+  USE_RAG_BOOK_GRAPH = false
   def home
   end
 
@@ -8,16 +11,25 @@ class DivinationController < ApplicationController
     @books = []
 
     if @query.present?
-      @books = retrieve_books_for(@query)
+      if USE_RAG_BOOK_AGENT
+        raw_args = { query: @query }.to_json
+        book_search_result = Rag::BookAgent.new(raw_args).run
+        @response = book_search_result["answer"]
+        @books = Book.where(id: book_search_result["sources_used"])
+      elsif USE_RAG_BOOK_GRAPH
 
-      if @books.present?
-        prompt = Ai::PromptBuilder.for(query: @query, books: @books)
+      else
+        @books = retrieve_books_for(@query)
 
-        @response = Ai::LlmClient.call(
-          query: @query,
-          source_sentence: prompt[:source_sentence],
-          sentences: prompt[:sentences]
-        )
+        if @books.present?
+          prompt = Ai::PromptBuilder.for(query: @query, books: @books)
+
+          @response = Ai::LlmClient.call(
+            query: @query,
+            source_sentence: prompt[:source_sentence],
+            sentences: prompt[:sentences]
+          )
+        end
       end
     end
 
