@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_31_073214) do
+ActiveRecord::Schema[8.1].define(version: 2026_10_07_095105) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "vector"
@@ -50,6 +50,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_31_073214) do
     t.string "name", null: false
     t.datetime "updated_at", null: false
     t.index ["name"], name: "index_categories_on_name", unique: true
+  end
+
+  create_table "graph_checkpoints", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "node", null: false
+    t.jsonb "state", default: {}, null: false
+    t.string "thread_id", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "graph_events", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.jsonb "data"
+    t.string "name"
+    t.string "node"
+    t.integer "step"
+    t.string "thread_id"
+    t.datetime "updated_at", null: false
+    t.index ["thread_id", "step"], name: "index_graph_events_on_thread_id_and_step", unique: true
   end
 
   create_table "loans", force: :cascade do |t|
