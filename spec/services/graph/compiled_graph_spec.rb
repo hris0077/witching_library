@@ -22,4 +22,15 @@ RSpec.describe Graph::CompiledGraph do
     expect(second).to be_a(Graph::Result::Finished)
     expect(second.state.human_decision).to eq(:approve)
   end
+
+  it "raises a clear error when the router returns an unknown node" do
+    graph = described_class.new(
+      nodes: {},
+      routers: { Workflow::START => ->(_state) { nil } },
+      allowed: {},
+      checkpointer: Graph::MemorySaver.new
+    )
+
+    expect { graph.run(Graph::State.new, thread_id: "example2") }.to raise_error(Graph::UnknownNode)
+  end
 end

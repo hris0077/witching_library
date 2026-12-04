@@ -26,7 +26,7 @@ module Graph
         current = @routers[current].call(state)
         Rails.event.notify("graph.routed", thread_id: thread_id, from: from, to: current)
         break if current == Workflow::FINISH || attempts[current] >= MAX_ATTEMPTS
-
+        raise Graph::UnknownNode, "No node called #{current.inspect}" unless @nodes.key?(current)
         begin
           started = Time.now
           state = @nodes[current].call(state, answer)
