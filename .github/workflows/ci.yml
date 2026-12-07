@@ -50,6 +50,21 @@ jobs:
         with:
           bundler-cache: true
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      - name: Install JavaScript packages
+        run: |
+          npm install --global yarn
+          yarn install --frozen-lockfile
+
+      - name: Build JavaScript and CSS
+        run: |
+          yarn build
+          yarn build:css
+
       - name: Prepare database
         run: bin/rails db:prepare
 
