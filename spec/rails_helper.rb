@@ -78,5 +78,9 @@ RSpec.configure do |config|
     end
   end
 
+  config.before(:each, type: :system) do
+    driven_by :rack_test
+  end
+
   require 'support/ai/llm_client/fake_faraday'
 end
