@@ -48,7 +48,7 @@ gem "image_processing", "~> 2.2"
 gem "csv"
 gem "faraday"
 gem "redis"
-gem "openai", "~> 1.3.0"
+gem "openai", "~> 1.7.0"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
