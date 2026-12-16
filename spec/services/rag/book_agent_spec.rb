@@ -15,7 +15,7 @@ RSpec.describe Rag::BookAgent do
   end
 
   it "raises Ai::Error::Transient instead of OpenAI::Error when OpenAi is down" do
-    openai_error = OpenAI::Errors::APIConnectionError.new(url: "https://api.openai.com")
+    openai_error = OpenAI::Errors::APIConnectionError.new(url: URI("https://api.openai.com"))
     responses = double
     allow(responses).to receive(:create).and_raise(openai_error)
     client = double(responses: responses)
