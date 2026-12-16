@@ -11,7 +11,7 @@ module Rag
 
         books = Book.nearest_to(embedding)
         # books.map(&:description).join("\n---\n")
-        books.map { |b| "id: #{b.id} - #{b.neighbor_distance}\ntitle: #{b.title}\n#{b.description} " }.join("\n---\n")
+        books.map { |b| "id: #{b.id}\ntitle: #{b.title}\n#{b.description} " }.join("\n---\n")
       end
     end
   end
