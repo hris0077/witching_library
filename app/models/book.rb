@@ -28,13 +28,27 @@ class Book < ApplicationRecord
 
   has_neighbors :embedding
 
-  attribute :similarity
+  # scope :nearest_to, ->(vector, limit: 3) {
+  #   vector_sql = "[#{vector.join(',')}]"
+  #   select("books.*, (1 - (embedding <=> '#{vector_sql}')) AS similarity")
+  #      .order("similarity DESC")
+  #      .limit(limit)
+  #      .includes(:author)
+  # }
+  # (1.0 × 0.9) / (1.0 × √(0.9² + 0.1²)) = 0.9 / 0.9055 ≈ 0.994
 
-  scope :nearest_to, ->(vector, limit: 3) {
-    vector_sql = "[#{vector.join(',')}]"
-    select("books.*, (1 - (embedding <=> '#{vector_sql}')) AS similarity")
-       .order("similarity DESC")
-       .limit(limit)
-       .includes(:author)
+  scope :nearest_to, ->(vector) {
+    nearest_neighbors(:embedding, vector, distance: "cosine")
+      .includes(:author).limit(3)
   }
+
+  def similar_books
+    nearest_neighbors(:embedding, distance: "cosine").limit(3)
+  end
+
+  # def similarity
+  #   return unless has_attribute?(:neighbor_distance)
+
+  #   (1 - neighbor_distance).round(2)
+  # end
 end
