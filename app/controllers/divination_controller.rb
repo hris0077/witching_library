@@ -60,6 +60,7 @@ class DivinationController < ApplicationController
       result = Ai::EmbeddingProvider.new(sentences: [ query ]).generate_embeddings
       result.dig("embedding", 0)
     end
-    Book.nearest_to(embedding).limit(3)
+
+    Book.nearest_to(embedding)
   end
 end
